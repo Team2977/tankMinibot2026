@@ -24,19 +24,30 @@ public class Robot extends TimedRobot {
 
     private final RobotContainer m_robotContainer;
 
-    private final int DRIVE_RIGHT_LEADER = 1;
-    // TODO: POPULATE THE OTHERS
+    private static final int DRIVE_LEFT_LEADER = 4;
+    private static final int DRIVE_RIGHT_LEADER = 1;
+    private static final int DRIVE_LEFT_FOLLOWER = 3;
+    private static final int DRIVE_RIGHT_FOLLOWER = 2;
+    private static final int FEEDER = 5;
+    private static final int HOPPER = 6;
+
+    private static final int R1 = 6;
+    private static final int R2 = 3;
+    private static final int L1 = 5;
+    private static final int L2 = 2;
+
+    private static final int LEFT_STICK_X_AXIS = 0;
+    private static final int LEFT_STICK_Y_AXIS = 1;
+    private static final int RIGHT_STICK_X_AXIS = 4;
+    private static final int RIGHT_STICK_Y_AXIS = 5;
 
 
-    private final int L2 = 2;
-    // TODO: POPULATE THE OTHERS
-
-    private final WPI_TalonSRX leftLeader = new WPI_TalonSRX(4);
+    private final WPI_TalonSRX leftLeader = new WPI_TalonSRX(DRIVE_LEFT_LEADER);
     private final WPI_TalonSRX rightLeader = new WPI_TalonSRX(DRIVE_RIGHT_LEADER);
-    private final WPI_TalonSRX leftFollower = new WPI_TalonSRX(3);
-    private final WPI_TalonSRX rightFollower = new WPI_TalonSRX(2);
-    private final WPI_TalonSRX feeder = new WPI_TalonSRX(5);
-    private final WPI_TalonSRX hopper = new WPI_TalonSRX(6);
+    private final WPI_TalonSRX leftFollower = new WPI_TalonSRX(DRIVE_LEFT_FOLLOWER);
+    private final WPI_TalonSRX rightFollower = new WPI_TalonSRX(DRIVE_RIGHT_FOLLOWER);
+    private final WPI_TalonSRX feeder = new WPI_TalonSRX(FEEDER);
+    private final WPI_TalonSRX hopper = new WPI_TalonSRX(HOPPER);
 
     private final Joystick driver = new Joystick(0);
 
@@ -117,15 +128,16 @@ public class Robot extends TimedRobot {
     public void teleopPeriodic() {
 
         // TODO: EXTRACT THIS TO A METHOD WITH A HELPFUL NAME (instead of this cryptic MathUtil.applyDeadband stuff)
-        diffDrive.arcadeDrive(-MathUtil.applyDeadband(driver.getRawAxis(1), .05), -MathUtil.applyDeadband(driver.getRawAxis(4), .05));
+        //
+        diffDrive.arcadeDrive(-MathUtil.applyDeadband(driver.getRawAxis(LEFT_STICK_Y_AXIS), .05), -MathUtil.applyDeadband(driver.getRawAxis(RIGHT_STICK_X_AXIS), .05));
         if (getL2() > 0.5) {
             hopper.set(-1);
-        } else if (driver.getRawButton(5)) {
+        } else if (getL1()) {
             hopper.set(1);
         } else {
             hopper.set(0);
         }
-        if (driver.getRawAxis(3) > 0.5) {
+        if (getR2() > 0.5) {
             feeder.set(1);
         } else {
             feeder.set(0);
@@ -156,9 +168,20 @@ public class Robot extends TimedRobot {
     // UTIL METHODS
     // ==================================================
 
+    private boolean getR1() {
+        return driver.getRawButton(R1);
+    }
+
+    private double getR2() {
+        return driver.getRawAxis(R2);
+    }
+
+    private boolean getL1() {
+        return driver.getRawButton(L1);
+    }
+
     private double getL2() {
         return driver.getRawAxis(L2);
     }
-    // TODO: POPULATE THE OTHER BUTTONS
 
 }
