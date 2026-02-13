@@ -24,8 +24,15 @@ public class Robot extends TimedRobot {
 
     private final RobotContainer m_robotContainer;
 
+    private final int DRIVE_RIGHT_LEADER = 1;
+    // TODO: POPULATE THE OTHERS
+
+
+    private final int L2 = 2;
+    // TODO: POPULATE THE OTHERS
+
     private final WPI_TalonSRX leftLeader = new WPI_TalonSRX(4);
-    private final WPI_TalonSRX rightLeader = new WPI_TalonSRX(1);
+    private final WPI_TalonSRX rightLeader = new WPI_TalonSRX(DRIVE_RIGHT_LEADER);
     private final WPI_TalonSRX leftFollower = new WPI_TalonSRX(3);
     private final WPI_TalonSRX rightFollower = new WPI_TalonSRX(2);
     private final WPI_TalonSRX feeder = new WPI_TalonSRX(5);
@@ -105,13 +112,13 @@ public class Robot extends TimedRobot {
 
     }
 
-    private final int L2 = 2;
-
     /** This function is called periodically during operator control. */
     @Override
     public void teleopPeriodic() {
+
+        // TODO: EXTRACT THIS TO A METHOD WITH A HELPFUL NAME (instead of this cryptic MathUtil.applyDeadband stuff)
         diffDrive.arcadeDrive(-MathUtil.applyDeadband(driver.getRawAxis(1), .05), -MathUtil.applyDeadband(driver.getRawAxis(4), .05));
-        if (driver.getRawAxis(L2) > 0.5) {
+        if (getL2() > 0.5) {
             hopper.set(-1);
         } else if (driver.getRawButton(5)) {
             hopper.set(1);
@@ -145,4 +152,13 @@ public class Robot extends TimedRobot {
     @Override
     public void simulationPeriodic() {
     }
+
+    // UTIL METHODS
+    // ==================================================
+
+    private double getL2() {
+        return driver.getRawAxis(L2);
+    }
+    // TODO: POPULATE THE OTHER BUTTONS
+
 }
