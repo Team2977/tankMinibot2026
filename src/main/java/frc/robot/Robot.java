@@ -139,6 +139,8 @@ public class Robot extends TimedRobot {
         }
         if (getR2() > 0.5) {
             feeder.set(1);
+        } else if (getR1()) {
+            feeder.set(0.7);
         } else {
             feeder.set(0);
         }
